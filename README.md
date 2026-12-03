@@ -2,7 +2,7 @@
 
 Неофициальный исторически-информационный сайт Свято-Пантелеймонова монастыря на Афоне (русский, греческий, английский). Одна страница: `index.html`.
 
-**Сайт:** https://orthodoksias.github.io/st-panteleimon-monastery/
+**Сайт:** https://orthodoksias.github.io/St-Panteleimon-monastery/
 
 ## Форма обратной связи
 
