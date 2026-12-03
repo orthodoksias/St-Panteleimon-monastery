@@ -156,7 +156,21 @@ html[data-lang=ru] span.l.ru,html[data-lang=el] span.l.el,html[data-lang=en] spa
 .pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:36px;padding-top:16px;font:15px/1.4 var(--ui)}
 .pager a{color:var(--gold);text-decoration:none;font-weight:600}
 .pager a:hover{text-decoration:underline}
+.mapbox{position:relative;height:min(68vh,560px);min-height:340px;border-radius:8px;overflow:hidden;background:#cfe0e6;border:1px solid var(--line);margin:8px 0 14px;z-index:0}
+.mapbox .map-fb{position:absolute;inset:auto 12px 12px 12px;margin:0;padding:10px 14px;background:var(--card);color:var(--text);border-radius:6px;font-size:14px;display:none;z-index:1000}
+.mapbox.nolib .map-fb,.mapbox.notiles .map-fb{display:block}
+.maplegend{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 18px;font:500 13px/1.4 var(--ui);color:var(--mute)}
+.maplegend li{display:flex;align-items:center;gap:7px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.dot.main{background:#b3261e;width:15px;height:15px}.dot.own{background:#1a6a3c}.dot.ref{background:#7a7f86}
+.dot.approx{background:transparent;border:2px dashed #1a6a3c;box-shadow:none}
+.places{padding-left:1.3em;max-width:72ch}.places li{margin:0 0 8px}.places li a{font-size:.9em;white-space:nowrap}
+.places .k-ref{color:var(--mute)}
+.leaflet-popup-content{font:15px/1.45 var(--ui,sans-serif)}.leaflet-popup-content b{display:block;font-size:16px;margin-bottom:2px}
+.leaflet-container a.leaflet-popup-close-button{color:#555}
 </style>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<script src="vendor/leaflet.js"></script>
 <div class="frame">
 <nav class="side" id="side" aria-label="Rubrics">
 <div class="side-top">
@@ -188,6 +202,7 @@ html[data-lang=ru] span.l.ru,html[data-lang=el] span.l.el,html[data-lang=en] spa
 </ul></li>
 <li><a href="#relics" data-v="relics"><span class="n">3</span><span><span class="l ru">Реликвии монастыря</span><span class="l el">Κειμήλια της Μονής</span><span class="l en">Relics of the monastery</span></span></a></li>
 <li><a href="#structure" data-v="structure"><span class="n">4</span><span><span class="l ru">Структура монастыря</span><span class="l el">Δομή της Μονής</span><span class="l en">Layout and dependencies</span></span></a></li>
+<li><a href="#map" data-v="map"><span class="n">◎</span><span><span class="l ru">Карта владений монастыря</span><span class="l el">Χάρτης των κτήσεων</span><span class="l en">Map of the monastery's lands</span></span></a></li>
 <li data-v="abbots"><a href="#abbots" data-v="abbots"><span class="n">5</span><span><span class="l ru">Настоятели (игумены)</span><span class="l el">Ηγούμενοι</span><span class="l en">Abbots</span></span></a>
 <ul class="sub">
 <li><a href="#abbots-list"><span class="l ru">Список игуменов</span><span class="l el">Κατάλογος ηγουμένων</span><span class="l en">List of abbots</span></a></li>
@@ -809,6 +824,19 @@ html[data-lang=ru] span.l.ru,html[data-lang=el] span.l.el,html[data-lang=en] spa
 <li><a href="https://panteleimonpodvorie.com/monastery/istoriya" target="_blank" rel="noopener">Константинопольское подворье монастыря</a></li>
 <li><a href="https://monasterium.ru/novosti/novosti-stavropigialnykh-monastyrej/predsedatel-sinodalno-go-otdela-po-monastyryam-i-monashestvu-vozglavil-liturgiyu-na-podvore-russkogo-na-afone-panteleimonova-monastyrya-v-moskve/" target="_blank" rel="noopener">Monasterium.ru: Московское подворье</a></li>
 </ol></aside>
+</div></section>
+
+<!-- map -->
+<section class="view" data-view="map"><div class="view-in"><div>
+<div class="kicker">Раздел 4 · Карта</div>
+<h2>Карта владений монастыря</h2>
+<p class="lead">Монастырь, его скиты, метох и келлии на Афонском полуострове. Нажмите на точку, чтобы увидеть название и краткое описание.</p>
+<div class="mapbox" id="map-ru" data-lang-map="ru" role="region" aria-label="Карта владений монастыря"><p class="map-fb">Карта не загрузилась. Список мест ниже; координаты можно открыть на OpenStreetMap.</p></div>
+<ul class="maplegend"><li><i class="dot main"></i>Монастырь</li><li><i class="dot own"></i>Скиты, метох и келлии монастыря</li><li><i class="dot ref"></i>Ориентиры Святой Горы</li><li><i class="dot own approx"></i>приблизительно</li></ul>
+<ol class="places"><li class="k-main"><b>Свято-Пантелеймонов монастырь</b>. Главный комплекс на берегу моря, арсана (пристань). Здесь обитель с конца XVIII века. <a href="https://www.openstreetmap.org/?mlat=40.23694&amp;mlon=24.20194#map=14/40.23694/24.20194" target="_blank" rel="noopener">открыть на карте</a></li><li class="k-own"><b>Старый (Нагорный) Русик</b> <i>(приблизительно)</i>. Монастырь с 1169 года, с 1868 года скит. Около 5,5 км по дороге от монастыря, высота около 455 м. <a href="https://www.openstreetmap.org/?mlat=40.2405&amp;mlon=24.23#map=14/40.2405/24.23" target="_blank" rel="noopener">открыть на карте</a></li><li class="k-own"><b>Ксилургу (скит Богородица)</b>. Первая русская обитель на Афоне, известна с XI века; скит Пантелеймонова монастыря. <a href="https://www.openstreetmap.org/?mlat=40.29167&amp;mlon=24.23889#map=14/40.29167/24.23889" target="_blank" rel="noopener">открыть на карте</a></li><li class="k-own"><b>Новая Фиваида</b> <i>(приблизительно)</i>. Скит с 1880-х годов на склонах над морем, у границы владений Хиландара. <a href="https://www.openstreetmap.org/?mlat=40.3&amp;mlon=24.17#map=14/40.3/24.17" target="_blank" rel="noopener">открыть на карте</a></li><li class="k-own"><b>Крумица (Хромица)</b> <i>(приблизительно)</i>. Метох монастыря на северо-западе полуострова: сады, виноградники, лес. <a href="https://www.openstreetmap.org/?mlat=40.32&amp;mlon=24.13#map=14/40.32/24.13" target="_blank" rel="noopener">открыть на карте</a></li><li class="k-own"><b>Керасия</b>. Келлия монастыря на юго-западном склоне горы Афон, высота около 580 м. <a href="https://www.openstreetmap.org/?mlat=40.13007&amp;mlon=24.31746#map=14/40.13007/24.31746" target="_blank" rel="noopener">открыть на карте</a></li><li class="k-ref"><b>Карея</b>. Административный центр Святой Горы, Протат и Кинот. <a href="https://www.openstreetmap.org/?mlat=40.25772&amp;mlon=24.2449#map=14/40.25772/24.2449" target="_blank" rel="noopener">открыть на карте</a></li><li class="k-ref"><b>Дафни</b> <i>(приблизительно)</i>. Главная пристань Афона; паром с паломниками идёт отсюда к монастырю. <a href="https://www.openstreetmap.org/?mlat=40.2125&amp;mlon=24.223#map=14/40.2125/24.223" target="_blank" rel="noopener">открыть на карте</a></li><li class="k-ref"><b>Вершина Афона</b>. 2033 м. <a href="https://www.openstreetmap.org/?mlat=40.1572&amp;mlon=24.3264#map=14/40.1572/24.3264" target="_blank" rel="noopener">открыть на карте</a></li></ol>
+<p class="note">Точки, отмеченные пунктиром, нанесены приблизительно по описаниям в источниках. Подложка карты: © участники OpenStreetMap. Подробнее о скитах и келлиях см. <a href="#structure">«Структура монастыря»</a>.</p>
+</div>
+<aside class="src"><h4>Источники</h4><ol><li><a href="https://palomnik.afonit.info/svyataya-gora/skity-i-kelii-afona/skity-afona/skit-novaya-fivaida.html" target="_blank" rel="noopener">«Афонит»: скит Новая Фиваида</a></li><li><a href="https://www.openstreetmap.org/#map=11/40.24/24.22" target="_blank" rel="noopener">OpenStreetMap: Афонский полуостров</a></li></ol></aside>
 </div></section>
 
 <!-- 5 -->
@@ -1564,6 +1592,19 @@ html[data-lang=ru] span.l.ru,html[data-lang=el] span.l.el,html[data-lang=en] spa
 </ol></aside>
 </div></section>
 
+<!-- map -->
+<section class="view" data-view="map"><div class="view-in"><div>
+<div class="kicker">Ενότητα 4 · Χάρτης</div>
+<h2>Χάρτης των κτήσεων της Μονής</h2>
+<p class="lead">Η Μονή, οι σκήτες, το μετόχι και τα κελλιά της στη χερσόνησο του Άθω. Πατήστε ένα σημείο για να δείτε το όνομα και μια σύντομη περιγραφή.</p>
+<div class="mapbox" id="map-el" data-lang-map="el" role="region" aria-label="Χάρτης των κτήσεων της Μονής"><p class="map-fb">Ο χάρτης δεν φορτώθηκε. Ο κατάλογος των τόπων βρίσκεται παρακάτω· οι συντεταγμένες ανοίγουν στο OpenStreetMap.</p></div>
+<ul class="maplegend"><li><i class="dot main"></i>Η Μονή</li><li><i class="dot own"></i>Σκήτες, μετόχι και κελλιά της Μονής</li><li><i class="dot ref"></i>Σημεία αναφοράς του Αγίου Όρους</li><li><i class="dot own approx"></i>κατά προσέγγιση</li></ul>
+<ol class="places"><li class="k-main"><b>Μονή Αγίου Παντελεήμονος</b>. Το κύριο συγκρότημα στην ακτή με τον αρσανά. Εδώ βρίσκεται η Μονή από τα τέλη του 18ου αιώνα. <a href="https://www.openstreetmap.org/?mlat=40.23694&amp;mlon=24.20194#map=14/40.23694/24.20194" target="_blank" rel="noopener">άνοιγμα στον χάρτη</a></li><li class="k-own"><b>Παλαιό (ορεινό) Ρωσικό</b> <i>(κατά προσέγγιση)</i>. Μονή από το 1169, σκήτη από το 1868. Περίπου 5,5 χλμ. οδικώς από τη Μονή, υψόμετρο περίπου 455 μ. <a href="https://www.openstreetmap.org/?mlat=40.2405&amp;mlon=24.23#map=14/40.2405/24.23" target="_blank" rel="noopener">άνοιγμα στον χάρτη</a></li><li class="k-own"><b>Ξυλουργού (σκήτη Μπογορόντιτσα)</b>. Η πρώτη ρωσική μονή στον Άθω, γνωστή από τον 11ο αιώνα· σκήτη της Μονής Αγίου Παντελεήμονος. <a href="https://www.openstreetmap.org/?mlat=40.29167&amp;mlon=24.23889#map=14/40.29167/24.23889" target="_blank" rel="noopener">άνοιγμα στον χάρτη</a></li><li class="k-own"><b>Νέα Θηβαΐδα</b> <i>(κατά προσέγγιση)</i>. Σκήτη από τη δεκαετία του 1880 στις πλαγιές πάνω από τη θάλασσα, κοντά στα όρια της Χιλανδαρίου. <a href="https://www.openstreetmap.org/?mlat=40.3&amp;mlon=24.17#map=14/40.3/24.17" target="_blank" rel="noopener">άνοιγμα στον χάρτη</a></li><li class="k-own"><b>Κρουμίτσα (Χρωμίτσα)</b> <i>(κατά προσέγγιση)</i>. Μετόχι της Μονής στο βορειοδυτικό τμήμα της χερσονήσου: κήποι, αμπέλια, δάσος. <a href="https://www.openstreetmap.org/?mlat=40.32&amp;mlon=24.13#map=14/40.32/24.13" target="_blank" rel="noopener">άνοιγμα στον χάρτη</a></li><li class="k-own"><b>Κερασιά</b>. Κελλί της Μονής στη νοτιοδυτική πλαγιά του Άθω, υψόμετρο περίπου 580 μ. <a href="https://www.openstreetmap.org/?mlat=40.13007&amp;mlon=24.31746#map=14/40.13007/24.31746" target="_blank" rel="noopener">άνοιγμα στον χάρτη</a></li><li class="k-ref"><b>Καρυές</b>. Διοικητικό κέντρο του Αγίου Όρους, Πρωτάτο και Ιερά Κοινότητα. <a href="https://www.openstreetmap.org/?mlat=40.25772&amp;mlon=24.2449#map=14/40.25772/24.2449" target="_blank" rel="noopener">άνοιγμα στον χάρτη</a></li><li class="k-ref"><b>Δάφνη</b> <i>(κατά προσέγγιση)</i>. Το κύριο λιμάνι του Άθω· από εδώ το πλοίο με τους προσκυνητές πηγαίνει στη Μονή. <a href="https://www.openstreetmap.org/?mlat=40.2125&amp;mlon=24.223#map=14/40.2125/24.223" target="_blank" rel="noopener">άνοιγμα στον χάρτη</a></li><li class="k-ref"><b>Κορυφή του Άθω</b>. 2033 μ. <a href="https://www.openstreetmap.org/?mlat=40.1572&amp;mlon=24.3264#map=14/40.1572/24.3264" target="_blank" rel="noopener">άνοιγμα στον χάρτη</a></li></ol>
+<p class="note">Τα σημεία με διακεκομμένο περίγραμμα έχουν τοποθετηθεί κατά προσέγγιση με βάση τις περιγραφές των πηγών. Υπόβαθρο: © συντελεστές του OpenStreetMap. Περισσότερα για τις σκήτες και τα κελλιά στην ενότητα <a href="#structure">«Δομή της Μονής»</a>.</p>
+</div>
+<aside class="src"><h4>Πηγές</h4><p class="ru-note">Ο σύνδεσμος του «Afonit» οδηγεί σε ιστοσελίδα στη ρωσική γλώσσα.</p><ol><li><a href="https://palomnik.afonit.info/svyataya-gora/skity-i-kelii-afona/skity-afona/skit-novaya-fivaida.html" target="_blank" rel="noopener">Afonit: η σκήτη της Νέας Θηβαΐδας</a></li><li><a href="https://www.openstreetmap.org/#map=11/40.24/24.22" target="_blank" rel="noopener">OpenStreetMap: η χερσόνησος του Άθω</a></li></ol></aside>
+</div></section>
+
 <!-- 5 -->
 <section class="view" data-view="abbots"><div class="view-in"><div>
 <div class="kicker">Ενότητα 5</div>
@@ -2317,6 +2358,19 @@ html[data-lang=ru] span.l.ru,html[data-lang=el] span.l.el,html[data-lang=en] spa
 </ol></aside>
 </div></section>
 
+<!-- map -->
+<section class="view" data-view="map"><div class="view-in"><div>
+<div class="kicker">Section 4 · Map</div>
+<h2>Map of the monastery's lands</h2>
+<p class="lead">The monastery, its sketes, metochion and kellia on the Athos peninsula. Tap a point to see its name and a short description.</p>
+<div class="mapbox" id="map-en" data-lang-map="en" role="region" aria-label="Map of the monastery's lands"><p class="map-fb">The map could not load. The list of places is below; the coordinates open on OpenStreetMap.</p></div>
+<ul class="maplegend"><li><i class="dot main"></i>The monastery</li><li><i class="dot own"></i>The monastery's sketes, metochion and kellia</li><li><i class="dot ref"></i>Landmarks of the Holy Mountain</li><li><i class="dot own approx"></i>approximate</li></ul>
+<ol class="places"><li class="k-main"><b>St Panteleimon Monastery</b>. The main complex on the shore, with the arsanas (harbour). The monastery has stood here since the late 18th century. <a href="https://www.openstreetmap.org/?mlat=40.23694&amp;mlon=24.20194#map=14/40.23694/24.20194" target="_blank" rel="noopener">open on map</a></li><li class="k-own"><b>Old (Upper) Rossikon</b> <i>(approximate)</i>. A monastery from 1169, a skete since 1868. About 5.5 km by road from the monastery, at about 455 m. <a href="https://www.openstreetmap.org/?mlat=40.2405&amp;mlon=24.23#map=14/40.2405/24.23" target="_blank" rel="noopener">open on map</a></li><li class="k-own"><b>Xylourgou (Bogoroditsa skete)</b>. The first Russian house on Athos, known from the 11th century; now a skete of St Panteleimon's. <a href="https://www.openstreetmap.org/?mlat=40.29167&amp;mlon=24.23889#map=14/40.29167/24.23889" target="_blank" rel="noopener">open on map</a></li><li class="k-own"><b>New Thebaid</b> <i>(approximate)</i>. A skete from the 1880s on the slopes above the sea, near the boundary of Hilandar. <a href="https://www.openstreetmap.org/?mlat=40.3&amp;mlon=24.17#map=14/40.3/24.17" target="_blank" rel="noopener">open on map</a></li><li class="k-own"><b>Kroumitsa (Chromitsa)</b> <i>(approximate)</i>. The monastery's metochion in the north-west of the peninsula: gardens, vineyards, forest. <a href="https://www.openstreetmap.org/?mlat=40.32&amp;mlon=24.13#map=14/40.32/24.13" target="_blank" rel="noopener">open on map</a></li><li class="k-own"><b>Kerasia</b>. A kellion of the monastery on the south-west slope of Mount Athos, at about 580 m. <a href="https://www.openstreetmap.org/?mlat=40.13007&amp;mlon=24.31746#map=14/40.13007/24.31746" target="_blank" rel="noopener">open on map</a></li><li class="k-ref"><b>Karyes</b>. The administrative centre of the Holy Mountain, seat of the Protaton and the Holy Community. <a href="https://www.openstreetmap.org/?mlat=40.25772&amp;mlon=24.2449#map=14/40.25772/24.2449" target="_blank" rel="noopener">open on map</a></li><li class="k-ref"><b>Daphne</b> <i>(approximate)</i>. The main harbour of Athos; the pilgrim ferry runs from here to the monastery. <a href="https://www.openstreetmap.org/?mlat=40.2125&amp;mlon=24.223#map=14/40.2125/24.223" target="_blank" rel="noopener">open on map</a></li><li class="k-ref"><b>Summit of Athos</b>. 2033 m. <a href="https://www.openstreetmap.org/?mlat=40.1572&amp;mlon=24.3264#map=14/40.1572/24.3264" target="_blank" rel="noopener">open on map</a></li></ol>
+<p class="note">Points with a dashed outline are placed approximately from descriptions in the sources. Base map: © OpenStreetMap contributors. For more on the sketes and kellia see <a href="#structure">«Layout and dependencies»</a>.</p>
+</div>
+<aside class="src"><h4>Sources</h4><p class="ru-note">The Afonit link leads to a Russian-language website.</p><ol><li><a href="https://palomnik.afonit.info/svyataya-gora/skity-i-kelii-afona/skity-afona/skit-novaya-fivaida.html" target="_blank" rel="noopener">Afonit: the New Thebaid skete</a></li><li><a href="https://www.openstreetmap.org/#map=11/40.24/24.22" target="_blank" rel="noopener">OpenStreetMap: the Athos peninsula</a></li></ol></aside>
+</div></section>
+
 <!-- 5 -->
 <section class="view" data-view="abbots"><div class="view-in"><div>
 <div class="kicker">Section 5</div>
@@ -2489,7 +2543,7 @@ const FORM_CONFIG = {
 
 (function(){
   const root = document.documentElement;
-  const VIEWS = ['overview','history','history-xylourgou','history-rusik','history-shore','history-c19','history-studio','history-decline','history-revival','history-now','relics','structure','abbots','photos','pilgrims','contact'];
+  const VIEWS = ['overview','history','history-xylourgou','history-rusik','history-shore','history-c19','history-studio','history-decline','history-revival','history-now','relics','structure','map','abbots','photos','pilgrims','contact'];
   const TITLES = {
     ru:'Свято-Пантелеймонов монастырь',
     el:'Μονή Αγίου Παντελεήμονος',
@@ -2520,6 +2574,7 @@ const FORM_CONFIG = {
       if(a.dataset.v===v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
     });
     document.querySelectorAll('.rubrics li[data-v]').forEach(li=>li.classList.toggle('open', v===li.dataset.v || v.indexOf(li.dataset.v+'-')===0));
+    if(v==='map') setTimeout(showMap,0);
     if(scroll===false) return;
     const lang = root.getAttribute('data-lang')||'ru';
     const target = h!==v ? document.getElementById(lang+'-'+h) : null;
@@ -2537,6 +2592,37 @@ const FORM_CONFIG = {
     if(e.target.closest('.rubrics a')){ side.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
   });
   window.addEventListener('hashchange',()=>route(true));
+
+
+  /* map */
+  const MAPDATA = {"pts": [{"id": "mon", "lat": 40.23694, "lon": 24.20194, "ap": 0, "k": "main"}, {"id": "rusik", "lat": 40.2405, "lon": 24.23, "ap": 1, "k": "own"}, {"id": "xyl", "lat": 40.29167, "lon": 24.23889, "ap": 0, "k": "own"}, {"id": "thebaid", "lat": 40.3, "lon": 24.17, "ap": 1, "k": "own"}, {"id": "krum", "lat": 40.32, "lon": 24.13, "ap": 1, "k": "own"}, {"id": "keras", "lat": 40.13007, "lon": 24.31746, "ap": 0, "k": "own"}, {"id": "karyes", "lat": 40.25772, "lon": 24.2449, "ap": 0, "k": "ref"}, {"id": "daphne", "lat": 40.2125, "lon": 24.223, "ap": 1, "k": "ref"}, {"id": "peak", "lat": 40.1572, "lon": 24.3264, "ap": 0, "k": "ref"}], "names": {"ru": {"mon": "Свято-Пантелеймонов монастырь", "rusik": "Старый (Нагорный) Русик", "xyl": "Ксилургу (скит Богородица)", "thebaid": "Новая Фиваида", "krum": "Крумица (Хромица)", "keras": "Керасия", "karyes": "Карея", "daphne": "Дафни", "peak": "Вершина Афона"}, "el": {"mon": "Μονή Αγίου Παντελεήμονος", "rusik": "Παλαιό (ορεινό) Ρωσικό", "xyl": "Ξυλουργού (σκήτη Μπογορόντιτσα)", "thebaid": "Νέα Θηβαΐδα", "krum": "Κρουμίτσα (Χρωμίτσα)", "keras": "Κερασιά", "karyes": "Καρυές", "daphne": "Δάφνη", "peak": "Κορυφή του Άθω"}, "en": {"mon": "St Panteleimon Monastery", "rusik": "Old (Upper) Rossikon", "xyl": "Xylourgou (Bogoroditsa skete)", "thebaid": "New Thebaid", "krum": "Kroumitsa (Chromitsa)", "keras": "Kerasia", "karyes": "Karyes", "daphne": "Daphne", "peak": "Summit of Athos"}}, "desc": {"ru": {"mon": "Главный комплекс на берегу моря, арсана (пристань). Здесь обитель с конца XVIII века.", "rusik": "Монастырь с 1169 года, с 1868 года скит. Около 5,5 км по дороге от монастыря, высота около 455 м.", "xyl": "Первая русская обитель на Афоне, известна с XI века; скит Пантелеймонова монастыря.", "thebaid": "Скит с 1880-х годов на склонах над морем, у границы владений Хиландара.", "krum": "Метох монастыря на северо-западе полуострова: сады, виноградники, лес.", "keras": "Келлия монастыря на юго-западном склоне горы Афон, высота около 580 м.", "karyes": "Административный центр Святой Горы, Протат и Кинот.", "daphne": "Главная пристань Афона; паром с паломниками идёт отсюда к монастырю.", "peak": "2033 м."}, "el": {"mon": "Το κύριο συγκρότημα στην ακτή με τον αρσανά. Εδώ βρίσκεται η Μονή από τα τέλη του 18ου αιώνα.", "rusik": "Μονή από το 1169, σκήτη από το 1868. Περίπου 5,5 χλμ. οδικώς από τη Μονή, υψόμετρο περίπου 455 μ.", "xyl": "Η πρώτη ρωσική μονή στον Άθω, γνωστή από τον 11ο αιώνα· σκήτη της Μονής Αγίου Παντελεήμονος.", "thebaid": "Σκήτη από τη δεκαετία του 1880 στις πλαγιές πάνω από τη θάλασσα, κοντά στα όρια της Χιλανδαρίου.", "krum": "Μετόχι της Μονής στο βορειοδυτικό τμήμα της χερσονήσου: κήποι, αμπέλια, δάσος.", "keras": "Κελλί της Μονής στη νοτιοδυτική πλαγιά του Άθω, υψόμετρο περίπου 580 μ.", "karyes": "Διοικητικό κέντρο του Αγίου Όρους, Πρωτάτο και Ιερά Κοινότητα.", "daphne": "Το κύριο λιμάνι του Άθω· από εδώ το πλοίο με τους προσκυνητές πηγαίνει στη Μονή.", "peak": "2033 μ."}, "en": {"mon": "The main complex on the shore, with the arsanas (harbour). The monastery has stood here since the late 18th century.", "rusik": "A monastery from 1169, a skete since 1868. About 5.5 km by road from the monastery, at about 455 m.", "xyl": "The first Russian house on Athos, known from the 11th century; now a skete of St Panteleimon's.", "thebaid": "A skete from the 1880s on the slopes above the sea, near the boundary of Hilandar.", "krum": "The monastery's metochion in the north-west of the peninsula: gardens, vineyards, forest.", "keras": "A kellion of the monastery on the south-west slope of Mount Athos, at about 580 m.", "karyes": "The administrative centre of the Holy Mountain, seat of the Protaton and the Holy Community.", "daphne": "The main harbour of Athos; the pilgrim ferry runs from here to the monastery.", "peak": "2033 m."}}, "approx": {"ru": "приблизительно", "el": "κατά προσέγγιση", "en": "approximate"}};
+  const maps = {};
+  function showMap(){
+    const lang = root.getAttribute('data-lang')||'ru';
+    const box = document.getElementById('map-'+lang);
+    if(!box) return;
+    if(typeof L==='undefined'){ box.classList.add('nolib'); return; }
+    if(maps[lang]){ maps[lang].invalidateSize(); return; }
+    const m = L.map(box,{scrollWheelZoom:false,attributionControl:true});
+    maps[lang]=m;
+    m.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+    let ok=false, errs=0;
+    const tl = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
+    tl.on('tileload',()=>{ok=true;box.classList.remove('notiles');});
+    tl.on('tileerror',()=>{ if(!ok && ++errs>3) box.classList.add('notiles'); });
+    tl.addTo(m);
+    const col={main:'#b3261e',own:'#1a6a3c',ref:'#7a7f86'};
+    const pts=[];
+    MAPDATA.pts.forEach(p=>{
+      const c=col[p.k];
+      const mk=L.circleMarker([p.lat,p.lon],{radius:p.k==='main'?10:7,color:p.ap?c:'#fff',weight:p.ap?2.5:2,dashArray:p.ap?'4 3':null,fillColor:c,fillOpacity:p.ap?0.35:0.95}).addTo(m);
+      const nm=MAPDATA.names[lang][p.id], ds=MAPDATA.desc[lang][p.id];
+      mk.bindPopup('<b>'+nm+'</b>'+ds+(p.ap?' <i>('+MAPDATA.approx[lang]+')</i>':''));
+      mk.bindTooltip(nm,{direction:'top',offset:[0,-8]});
+      pts.push([p.lat,p.lon]);
+    });
+    m.fitBounds(pts,{padding:[30,30]});
+  }
 
   /* feedback form */
   const MSG = {
