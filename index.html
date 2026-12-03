@@ -142,7 +142,7 @@ html[data-lang=ru] span.l.ru,html[data-lang=el] span.l.el,html[data-lang=en] spa
   form.fb .row{grid-template-columns:minmax(0,1fr)}
 }
 @media (min-width:861px){.side-top{display:block}.side .collapsible{display:flex;flex-direction:column;gap:18px;flex:1}}
-@media (max-width:520px){.timeline li{grid-template-columns:76px minmax(0,1fr)}.hero svg{min-height:220px}}
+@media (max-width:520px){.timeline li{grid-template-columns:76px minmax(0,1fr)}.hero img{min-height:220px}}
 </style>
 <div class="frame">
 <nav class="side" id="side" aria-label="Rubrics">
@@ -190,70 +190,8 @@ html[data-lang=ru] span.l.ru,html[data-lang=el] span.l.el,html[data-lang=en] spa
 <main id="main">
 <div class="heroblock" data-view="overview">
 <figure class="hero" id="heroFigure">
-<!--HERO-PHOTO: replace the <svg> below with <img src="hero.jpg" alt="..."> when a photograph is supplied -->
-<svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Свято-Пантелеймонов монастырь со стороны моря / Η Μονή Αγίου Παντελεήμονος από τη θάλασσα / St Panteleimon Monastery from the sea">
-<defs>
-<linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f9fbb"/><stop offset=".55" stop-color="#b9d3dc"/><stop offset="1" stop-color="#f1e3c3"/></linearGradient>
-<linearGradient id="hsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7f97"/><stop offset="1" stop-color="#1d4a5e"/></linearGradient>
-<linearGradient id="hhill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7d4f"/><stop offset="1" stop-color="#2c5234"/></linearGradient>
-<linearGradient id="hwall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4efe2"/><stop offset=".7" stop-color="#e3dccb"/><stop offset="1" stop-color="#c9c0ad"/></linearGradient>
-<linearGradient id="hochre" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9d6a8"/><stop offset="1" stop-color="#c9b07a"/></linearGradient>
-<linearGradient id="hdome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5fae78"/><stop offset=".45" stop-color="#3b8a57"/><stop offset="1" stop-color="#215a36"/></linearGradient>
-<pattern id="hwin" width="16" height="26" patternUnits="userSpaceOnUse"><rect x="5" y="6" width="6" height="12" rx="3" fill="#596a66"/></pattern>
-<pattern id="hwin2" width="12" height="20" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="4" height="9" rx="2" fill="#6b7a73"/></pattern>
-<symbol id="onion" viewBox="0 0 40 80"><rect x="19" y="0" width="2.4" height="20" fill="#e0b65a"/><rect x="14" y="5" width="12.4" height="2.2" fill="#e0b65a"/><rect x="16" y="11" width="8.4" height="2" fill="#e0b65a" transform="rotate(-16 20 12)"/><path d="M6 80 C-6 62 4 44 20 24 C36 44 46 62 34 80Z" fill="url(#hdome)"/></symbol>
-<g id="cyp"><path d="M0 0 C-7 -20 -6 -50 0 -78 C6 -50 7 -20 0 0Z" fill="#1f4429"/></g>
-</defs>
-<rect width="1200" height="520" fill="url(#hsky)"/>
-<!-- distant Athos peak -->
-<path d="M760 250 L960 70 Q985 55 1010 78 L1200 220 V300 H760Z" fill="#9eb6bd" opacity=".8"/>
-<path d="M960 70 Q985 55 1010 78 L990 96 L975 84 L958 98 L945 88Z" fill="#f3f4f0" opacity=".9"/>
-<!-- wooded hills -->
-<path d="M0 250 Q150 170 330 200 T680 180 T1000 230 T1200 240 V400 H0Z" fill="url(#hhill)"/>
-<path d="M0 300 Q200 250 420 275 T860 262 T1200 290 V400 H0Z" fill="#3a6a40"/>
-<!-- upper buildings on the slope -->
-<rect x="150" y="248" width="150" height="70" fill="url(#hochre)"/><rect x="150" y="248" width="150" height="70" fill="url(#hwin2)"/>
-<path d="M146 250 L225 230 L304 250Z" fill="#8a5a3a"/>
-<rect x="860" y="252" width="170" height="64" fill="url(#hwall)"/><rect x="860" y="252" width="170" height="64" fill="url(#hwin2)"/>
-<path d="M856 254 L945 236 L1034 254Z" fill="#8a5a3a"/>
-<!-- great guest buildings along the shore -->
-<rect x="40" y="300" width="330" height="120" fill="url(#hwall)"/><rect x="40" y="300" width="330" height="120" fill="url(#hwin)"/>
-<path d="M34 302 L205 284 L376 302Z" fill="#7d5538"/>
-<rect x="830" y="296" width="330" height="124" fill="url(#hwall)"/><rect x="830" y="296" width="330" height="124" fill="url(#hwin)"/>
-<path d="M824 298 L995 280 L1166 298Z" fill="#7d5538"/>
-<!-- Pokrov building, tall, with domes on the roof -->
-<rect x="560" y="236" width="230" height="184" fill="url(#hwall)"/><rect x="560" y="236" width="230" height="184" fill="url(#hwin)"/>
-<rect x="556" y="232" width="238" height="7" fill="#d9d2c0"/>
-<rect x="618" y="200" width="34" height="34" fill="url(#hwall)"/><use href="#onion" x="612" y="132" width="46" height="74"/>
-<rect x="700" y="206" width="26" height="28" fill="url(#hwall)"/><use href="#onion" x="695" y="150" width="36" height="58"/>
-<rect x="748" y="210" width="22" height="24" fill="url(#hwall)"/><use href="#onion" x="744" y="162" width="30" height="50"/>
-<!-- bell tower -->
-<rect x="470" y="180" width="54" height="240" fill="url(#hwall)"/>
-<rect x="478" y="150" width="38" height="32" fill="url(#hwall)"/>
-<g fill="#4c5b57"><rect x="487" y="158" width="20" height="20" rx="10"/><rect x="484" y="200" width="26" height="36" rx="13"/><rect x="486" y="262" width="22" height="30" rx="11"/></g>
-<use href="#onion" x="473" y="70" width="48" height="84"/>
-<!-- cathedral of St Panteleimon -->
-<rect x="380" y="318" width="150" height="102" fill="url(#hochre)"/>
-<rect x="430" y="292" width="50" height="28" fill="url(#hochre)"/>
-<use href="#onion" x="426" y="222" width="58" height="76"/>
-<rect x="390" y="304" width="30" height="16" fill="url(#hochre)"/><use href="#onion" x="388" y="262" width="34" height="46"/>
-<rect x="490" y="304" width="30" height="16" fill="url(#hochre)"/><use href="#onion" x="488" y="262" width="34" height="46"/>
-<g fill="#5a5a4a"><rect x="398" y="340" width="12" height="28" rx="6"/><rect x="424" y="340" width="12" height="28" rx="6"/><rect x="474" y="340" width="12" height="28" rx="6"/><rect x="500" y="340" width="12" height="28" rx="6"/></g>
-<!-- refectory with a small dome -->
-<rect x="540" y="330" width="16" height="90" fill="url(#hwall)"/>
-<rect x="790" y="320" width="40" height="100" fill="url(#hochre)"/><use href="#onion" x="795" y="270" width="30" height="52"/>
-<!-- cypresses -->
-<use href="#cyp" x="372" y="420"/><use href="#cyp" x="540" y="420"/><use href="#cyp" x="800" y="416"/><use href="#cyp" x="26" y="422"/><use href="#cyp" x="1172" y="420"/>
-<!-- shore, arsanas tower -->
-<rect x="0" y="416" width="1200" height="14" fill="#cbbf9f"/>
-<rect x="1010" y="380" width="44" height="48" fill="#bdb29a"/><rect x="1006" y="376" width="52" height="6" fill="#8a7f6a"/>
-<rect x="1060" y="424" width="110" height="8" fill="#8a7f6a"/>
-<!-- sea -->
-<rect x="0" y="428" width="1200" height="92" fill="url(#hsea)"/>
-<g fill="#ffffff" opacity=".35"><rect x="80" y="446" width="120" height="2" rx="1"/><rect x="300" y="462" width="80" height="2" rx="1"/><rect x="520" y="452" width="160" height="2" rx="1"/><rect x="760" y="474" width="90" height="2" rx="1"/><rect x="940" y="456" width="130" height="2" rx="1"/><rect x="180" y="490" width="100" height="2" rx="1"/><rect x="620" y="498" width="120" height="2" rx="1"/></g>
-<g opacity=".25"><rect x="473" y="436" width="48" height="40" fill="#f4efe2"/><rect x="612" y="436" width="46" height="30" fill="#5fae78"/></g>
-</svg>
-<figcaption><span class="l ru">Монастырь со стороны моря (рисунок; здесь будет фотография)</span><span class="l el">Η Μονή από τη θάλασσα (σχέδιο· εδώ θα μπει φωτογραφία)</span><span class="l en">The monastery seen from the sea (drawing; a photograph will go here)</span></figcaption>
+<img src="hero.jpg" width="1600" height="695" alt="Свято-Пантелеймонов монастырь на Афоне / Μονή Αγίου Παντελεήμονος / St Panteleimon Monastery">
+<figcaption><span class="l ru">Свято-Пантелеймонов монастырь, вдали вершина Афона</span><span class="l el">Η Μονή Αγίου Παντελεήμονος, στο βάθος η κορυφή του Άθω</span><span class="l en">St Panteleimon Monastery, with the peak of Athos in the distance</span></figcaption>
 </figure>
 <div class="title-band"><div class="in">
 <div class="eyebrow"><span class="l ru">Святая Гора Афон · с XI века</span><span class="l el">Άγιον Όρος · από τον 11ο αιώνα</span><span class="l en">Mount Athos · since the 11th century</span></div>
