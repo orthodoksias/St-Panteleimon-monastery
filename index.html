@@ -2539,11 +2539,8 @@ html[data-lang=ru] span.l.ru,html[data-lang=el] span.l.el,html[data-lang=en] spa
 <style>[hidden]{display:none!important}</style>
 <script>
 /* ===== FEEDBACK FORM SETTINGS =====
-   Messages are sent to the address below through FormSubmit (https://formsubmit.co).
-   The first message triggers an activation e-mail to that address: click the link in it once. */
-const FORM_CONFIG = {
-  endpoint: 'https://formsubmit.co/ajax/orthodoksias@gmail.com'
-};
+   The form opens the visitor's e-mail program with a ready message to the address below. */
+const FORM_CONFIG = { to: 'orthodoksias@gmail.com' };
 
 (function(){
   const root = document.documentElement;
@@ -2630,9 +2627,9 @@ const FORM_CONFIG = {
 
   /* feedback form */
   const MSG = {
-    ru:{need:'Пожалуйста, укажите имя и напишите сообщение.', mail:'Проверьте адрес электронной почты.', sending:'Отправляем…', ok:'Спасибо! Сообщение отправлено.', err:'Не удалось отправить сообщение. Попробуйте позже.', off:'Форма пока не подключена к почте: сообщение не отправлено.', subj:'Сообщение с сайта о Свято-Пантелеймоновом монастыре'},
-    el:{need:'Παρακαλούμε γράψτε το όνομά σας και το μήνυμα.', mail:'Ελέγξτε τη διεύθυνση ηλεκτρονικού ταχυδρομείου.', sending:'Αποστολή…', ok:'Ευχαριστούμε! Το μήνυμα στάλθηκε.', err:'Η αποστολή απέτυχε. Δοκιμάστε αργότερα.', off:'Η φόρμα δεν έχει ακόμη συνδεθεί με ταχυδρομείο: το μήνυμα δεν στάλθηκε.', subj:'Μήνυμα από τον ιστότοπο για τη Μονή Αγίου Παντελεήμονος'},
-    en:{need:'Please enter your name and a message.', mail:'Please check the e-mail address.', sending:'Sending…', ok:'Thank you! Your message has been sent.', err:'The message could not be sent. Please try again later.', off:'The form is not connected to e-mail yet: the message was not sent.', subj:'Message from the St Panteleimon Monastery site'}
+    ru:{need:'Пожалуйста, укажите имя и напишите сообщение.', mail:'Проверьте адрес электронной почты.', sending:'Отправляем…', ok:'Спасибо! Сообщение отправлено.', err:'Не удалось отправить сообщение. Попробуйте позже.', open:'Открывается почтовая программа: нажмите «Отправить» в ней. Если ничего не открылось, напишите на', subj:'Сообщение с сайта о Свято-Пантелеймоновом монастыре'},
+    el:{need:'Παρακαλούμε γράψτε το όνομά σας και το μήνυμα.', mail:'Ελέγξτε τη διεύθυνση ηλεκτρονικού ταχυδρομείου.', sending:'Αποστολή…', ok:'Ευχαριστούμε! Το μήνυμα στάλθηκε.', err:'Η αποστολή απέτυχε. Δοκιμάστε αργότερα.', open:'Ανοίγει το πρόγραμμα ηλεκτρονικού ταχυδρομείου: πατήστε «Αποστολή» εκεί. Αν δεν άνοιξε τίποτα, γράψτε στο', subj:'Μήνυμα από τον ιστότοπο για τη Μονή Αγίου Παντελεήμονος'},
+    en:{need:'Please enter your name and a message.', mail:'Please check the e-mail address.', sending:'Sending…', ok:'Thank you! Your message has been sent.', err:'The message could not be sent. Please try again later.', open:'Your e-mail program is opening: press Send there. If nothing opened, write to', subj:'Message from the St Panteleimon Monastery site'}
   };
   document.querySelectorAll('form.fb').forEach(f=>{
     const lang = f.dataset.lang, t = MSG[lang], st = f.querySelector('.status'), btn = f.querySelector('button[type=submit]');
@@ -2643,14 +2640,10 @@ const FORM_CONFIG = {
       if(f.elements.botcheck.checked) return;
       if(!name || !message){ say('err',t.need); return; }
       if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ say('err',t.mail); return; }
-      btn.disabled = true; say('',t.sending);
-      try{
-        const r = await fetch(FORM_CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-          body:JSON.stringify({_subject:t.subj, _captcha:'false', _template:'table', name:name, email:email||undefined, message:message, language:lang})});
-        const d = await r.json().catch(()=>({}));
-        if(r.ok && d.success!==false){ say('ok',t.ok); f.reset(); } else say('err',t.err);
-      }catch(err){ say('err',t.err); }
-      btn.disabled = false;
+      const body = message + '\n\n— ' + name + (email ? ' <' + email + '>' : '');
+      const url = 'mailto:' + FORM_CONFIG.to + '?subject=' + encodeURIComponent(t.subj) + '&body=' + encodeURIComponent(body);
+      say('ok', t.open + ' ' + FORM_CONFIG.to);
+      window.location.href = url;
     });
   });
 
